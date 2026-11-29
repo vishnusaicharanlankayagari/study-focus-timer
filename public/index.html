@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10111b" />
+  <title>Study Focus Timer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">◷</span><span>focus<span class="brand-light">flow</span></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard"><span>▦</span> Dashboard</button>
+      <button class="nav-item" data-view="tasks"><span>☑</span> My tasks</button>
+      <button class="nav-item" data-view="stats"><span>▥</span> Statistics</button>
+      <div class="side-bottom">
+        <div class="side-label">PREFERENCES</div>
+        <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        <div class="sidebar-note"><div class="note-icon">✦</div><strong>Small steps, big results.</strong><p>Stay present. Your progress adds up.</p></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>Student workspace</strong><small>Personal focus space</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="today-label">YOUR PRODUCTIVITY SPACE</p><h1 id="page-title">Good study session.</h1></div>
+        <div class="top-actions"><span class="live-dot"></span><span>Ready to focus</span><div class="top-avatar">S</div></div>
+      </header>
+
+      <section class="view active" id="dashboard-view">
+        <div class="welcome-row"><div><h2>Make today count <span>✦</span></h2><p>A little focus goes a long way. What will you work on?</p></div><div class="date-chip" id="date-chip">Today</div></div>
+        <div class="dashboard-grid">
+          <section class="panel timer-panel">
+            <div class="panel-heading"><div><span class="overline">YOUR TIMER</span><h3>Stay in the zone</h3></div><span class="status-pill"><i></i><span id="timer-status">Ready</span></span></div>
+            <div class="timer-tabs">
+              <button class="timer-tab selected" data-mode="focus">Focus</button>
+              <button class="timer-tab" data-mode="short">Short break</button>
+              <button class="timer-tab" data-mode="long">Long break</button>
+            </div>
+            <div class="timer-wrap">
+              <svg class="progress-ring" viewBox="0 0 260 260" aria-hidden="true"><circle class="ring-track" cx="130" cy="130" r="116"></circle><circle class="ring-progress" id="ring-progress" cx="130" cy="130" r="116"></circle></svg>
+              <div class="timer-center"><span class="timer-mode-label" id="timer-mode-label">FOCUS TIME</span><div class="time-display" id="time-display">25:00</div><span class="timer-hint" id="timer-hint">One thing at a time.</span></div>
+            </div>
+            <div class="timer-controls"><button class="btn btn-primary" id="start-btn"><span>▶</span> Start focus</button><button class="btn btn-icon" id="reset-btn" aria-label="Reset timer" title="Reset timer">↻</button></div>
+            <p class="session-caption" id="session-caption">Session 1 · Your next break is just around the corner.</p>
+          </section>
+
+          <div class="right-column">
+            <section class="panel task-panel">
+              <div class="panel-heading"><div><span class="overline">UP NEXT</span><h3>Study tasks</h3></div><button class="text-button" data-go="tasks">View all ↗</button></div>
+              <form id="quick-task-form" class="quick-add"><input id="quick-task-input" type="text" maxlength="120" placeholder="Add a task for this session..." aria-label="New task"><button type="submit" aria-label="Add task">+</button></form>
+              <div id="dashboard-task-list" class="task-list compact-list"><div class="empty-state">No tasks yet. Add one to get started.</div></div>
+            </section>
+            <section class="panel quote-panel"><div class="quote-symbol">“</div><p>Focus on being productive instead of busy.</p><span>— Tim Ferriss</span><div class="quote-spark">✦</div></section>
+          </div>
+        </div>
+        <div class="stats-row">
+          <article class="stat-card"><div class="stat-icon purple">◷</div><div><span>FOCUS TIME TODAY</span><strong id="today-focus">0 min</strong><small>Keep building your streak</small></div></article>
+          <article class="stat-card"><div class="stat-icon blue">✓</div><div><span>SESSIONS COMPLETED</span><strong id="today-sessions">0</strong><small>Every session matters</small></div></article>
+          <article class="stat-card"><div class="stat-icon orange">☑</div><div><span>TASKS COMPLETED</span><strong id="tasks-completed">0</strong><small id="tasks-total">0 tasks in your list</small></div></article>
+        </div>
+      </section>
+
+      <section class="view" id="tasks-view">
+        <div class="section-intro"><div><span class="overline">YOUR WORKSPACE</span><h2>My study tasks</h2><p>Keep your next steps clear and manageable.</p></div></div>
+        <section class="panel task-page-panel"><form id="task-form" class="task-create"><input id="task-input" type="text" maxlength="120" placeholder="What do you want to study?" required><button class="btn btn-primary" type="submit">＋ Add task</button></form><div class="task-filter"><span id="task-count-label">All tasks</span><span id="task-progress-label">0 completed</span></div><div id="all-task-list" class="task-list"><div class="empty-state">Your task list is clear. Add your first task above.</div></div></section>
+      </section>
+
+      <section class="view" id="stats-view">
+        <div class="section-intro"><div><span class="overline">YOUR PROGRESS</span><h2>Study statistics</h2><p>See how your consistency is growing.</p></div></div>
+        <div class="stats-overview">
+          <article class="stat-card large-stat"><div class="stat-icon purple">◷</div><div><span>TOTAL FOCUS TIME</span><strong id="all-focus">0 min</strong><small>Across all completed sessions</small></div></article>
+          <article class="stat-card large-stat"><div class="stat-icon blue">✓</div><div><span>TOTAL SESSIONS</span><strong id="all-sessions">0</strong><small>Completed focus sessions</small></div></article>
+          <article class="stat-card large-stat"><div class="stat-icon orange">▣</div><div><span>AVERAGE SESSION</span><strong id="avg-session">0 min</strong><small>Average focus duration</small></div></article>
+        </div>
+        <section class="panel history-panel"><div class="panel-heading"><div><span class="overline">RECENT ACTIVITY</span><h3>Session history</h3></div></div><div id="session-history" class="history-list"><div class="empty-state">Completed sessions will appear here.</div></div></section>
+        <section class="panel chart-panel"><div class="panel-heading"><div><span class="overline">LAST 7 DAYS</span><h3>Daily focus time</h3></div><span class="chart-unit">Minutes</span></div><div id="weekly-chart" class="weekly-chart"></div></section>
+      </section>
+
+      <section class="view" id="settings-view">
+        <div class="section-intro"><div><span class="overline">MAKE IT YOURS</span><h2>Timer settings</h2><p>Choose a rhythm that works for your study routine.</p></div></div>
+        <section class="panel settings-panel"><div class="settings-heading"><div><h3>Session durations</h3><p>Set how long each timer should run.</p></div><span class="settings-icon">⚙</span></div>
+          <form id="settings-form">
+            <label class="setting-row"><span><strong>Focus session</strong><small>Dedicated study time</small></span><span class="number-field"><input id="focus-minutes" type="number" min="1" max="120" required><em>min</em></span></label>
+            <label class="setting-row"><span><strong>Short break</strong><small>A quick recharge</small></span><span class="number-field"><input id="short-minutes" type="number" min="1" max="120" required><em>min</em></span></label>
+            <label class="setting-row"><span><strong>Long break</strong><small>Take a longer rest after a few sessions</small></span><span class="number-field"><input id="long-minutes" type="number" min="1" max="120" required><em>min</em></span></label>
+            <label class="setting-row"><span><strong>Long break interval</strong><small>Focus sessions before a long break</small></span><span class="number-field"><input id="long-every" type="number" min="1" max="12" required><em>sessions</em></span></label>
+            <div class="settings-footer"><span id="settings-message">Changes apply to the next timer reset.</span><button class="btn btn-primary" type="submit">Save settings</button></div>
+          </form>
+        </section>
+        <div class="settings-tip"><span>✦</span><p><strong>Helpful tip</strong> Try a 25-minute focus session followed by a 5-minute break. Adjust the timings to suit your needs.</p></div>
+      </section>
+      <footer class="footer">Made for mindful study sessions <span>✦</span></footer>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

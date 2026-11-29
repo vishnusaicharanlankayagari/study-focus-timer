@@ -1,0 +1,8 @@
+{
+  "name": "study-focus-timer",
+  "version": "1.0.0",
+  "description": "A full-stack study focus timer with tasks, breaks, session tracking and statistics.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "dependencies": { "express": "^4.21.2" }
+}
